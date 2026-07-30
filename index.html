@@ -1,0 +1,244 @@
+<!DDOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una carta para ti ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+/* Corazones */
+
+.corazon{
+position:absolute;
+bottom:-30px;
+font-size:25px;
+animation:subir linear infinite;
+opacity:.7;
+}
+
+@keyframes subir{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+/* Sobre */
+
+#sobre{
+cursor:pointer;
+transition:.4s;
+}
+
+.envelope{
+position:relative;
+width:320px;
+height:220px;
+background:#d64c6d;
+border-radius:8px;
+box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+.envelope:before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:0;
+height:0;
+border-left:160px solid transparent;
+border-right:160px solid transparent;
+border-top:110px solid #f17d98;
+transform-origin:top;
+transition:1s;
+z-index:2;
+}
+
+.texto{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:30px;
+color:white;
+font-weight:bold;
+}
+
+/* Carta */
+
+#carta{
+display:none;
+background:white;
+width:90%;
+max-width:600px;
+padding:40px;
+border-radius:20px;
+box-shadow:0 20px 50px rgba(0,0,0,.4);
+animation:aparece .8s;
+z-index:10;
+}
+
+@keyframes aparece{
+from{
+opacity:0;
+transform:scale(.5);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+h1{
+text-align:center;
+color:#e91e63;
+margin-bottom:20px;
+}
+
+p{
+font-size:19px;
+line-height:1.8;
+color:#444;
+}
+
+.firma{
+margin-top:30px;
+text-align:right;
+font-size:22px;
+color:#e91e63;
+font-weight:bold;
+}
+
+button{
+margin-top:30px;
+width:100%;
+padding:15px;
+border:none;
+border-radius:30px;
+background:#ff4f81;
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#ff2f69;
+}
+
+</style>
+
+</head>
+<body>
+
+<div id="sobre">
+
+<div class="envelope">
+<div class="texto">
+💌 Ábreme
+</div>
+</div>
+
+</div>
+
+<div id="carta">
+
+<h1>❤️ Para Ti ❤️</h1>
+
+<p>
+
+Hola flaquita:
+
+Quiero decirte unas cosas;
+
+Quiero que seas tu, caminar contigo, en las buenas y en las malas, cuando digo de verdad que quiero algo contigo lo digo en serio, sin mentiras, 
+sin otras personas, sin secretos, solo tu y yo, no importa lo dificil que sea, no importa cuanto tiempo sea, quiero estar contigo en los buenos momentos 
+y en los malos tambien quiero aprender a amarte, puede ser algo intenso de mi parte quizas, pero cuando te digo que te quiero en sincero y de corazón
+eres super linda y yo se que ahorita estas pensando en "tas mal o de gustos todos guangos" pero te lo digo en serio y pongo a papá Dios de testigo que lo
+que digo en de corazón, como digo quizas sea muy intendo de mi parte y lo siento, pero todos estos meses conociedote, me he dado cuenta lo bonito que es estar contigo, 
+no se lo que tu sientas o como te sientas aun luego de estar leyendo esto, pero quiero que tu tambien en tu libertad elijas estar conmigo, no quiero obligarte a nada
+ni quiero que sientas que te estas con la obligacion de quererme, gracias por se que no es facil estar conmigo, pero de verdad yo te digo te amo flaca.
+
+
+❤️
+
+</p>
+
+<div class="firma">
+
+Con mucho cariño,<br>
+El Gordo ❤️
+
+</div>
+
+<button onclick="alert('te quiero mucho mucho ❤️🥹')">
+Presiona aquí ❤️
+</button>
+
+</div>
+
+<script>
+
+document.getElementById("sobre").onclick=function(){
+
+document.getElementById("sobre").style.display="none";
+document.getElementById("carta").style.display="block";
+
+}
+
+function crearCorazon(){
+
+const c=document.createElement("div");
+
+c.className="corazon";
+
+c.innerHTML="❤️";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.animationDuration=(4+Math.random()*4)+"s";
+
+c.style.fontSize=(15+Math.random()*25)+"px";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+
+c.remove();
+
+},8000);
+
+}
+
+setInterval(crearCorazon,300);
+
+</script>
+
+</body>
+</html>
